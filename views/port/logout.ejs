@@ -1,0 +1,42 @@
+<%- include('../partials/nav') %>
+  <div class="min-h-screen md:flex">
+    <main class="flex-1 p-5 md:p-10 flex items-center justify-center">
+      <section class="w-full max-w-xl">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 md:p-12 text-center">
+          <div class="w-20 h-20 bg-emerald-50 rounded-3xl mx-auto flex items-center justify-center text-emerald-700">
+            <i data-lucide="user-round" class="w-9 h-9"></i>
+          </div>
+          <p class="text-xs font-bold tracking-[0.2em] text-emerald-700 mt-7">ACCOUNT SETTINGS</p>
+          <h2 class="text-3xl font-bold mt-3">Your workspace</h2>
+          <p class="text-slate-500 mt-3 leading-6">Manage your session and safely leave your Stockly workspace.</p>
+          <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 mt-8 text-left">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-[#12372A] text-white flex items-center justify-center font-bold">S</div>
+              <div>
+                <p class="font-semibold">Stockly Administrator</p>
+                <p class="text-sm text-slate-500">Inventory workspace</p>
+              </div>
+              <span class="ml-auto w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            </div>
+          </div>
+          <a href="/log" id="logoutBtn" class="w-full flex justify-center items-center gap-2 mt-8 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 py-4 font-semibold transition">
+            <i data-lucide="log-out" class="w-5 h-5"></i>
+            Log out
+          </a>
+          <a href="/log" class="block mt-5 text-sm text-slate-500 hover:text-emerald-700">Return to dashboard</a>
+          <p class="text-xs text-slate-400 mt-8">Stockly · Inventory management</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    document.getElementById("logoutBtn").onclick = () => {
+      if (!confirm("Are you sure you want to log out?")) return;
+      // Demo only: remove this key if your app uses a different session key.
+      localStorage.removeItem("stocklyUser");
+      sessionStorage.clear();
+      alert("You have been logged out of this demo.");
+      location.href = "index.html";
+    };
+    lucide.createIcons();
+  </script>

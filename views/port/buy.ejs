@@ -1,0 +1,47 @@
+<%- include('../partials/nav') %>
+  <div class="min-h-screen md:flex bg-slate-50 text-slate-800 pt-20">
+    <main class="flex-1 p-5 md:p-10 max-w-5xl">
+      <p class="text-sm text-slate-500">INVENTORY OPERATIONS</p>
+      <h2 class="text-3xl font-bold mt-1">Buy & sell</h2>
+      <p class="text-slate-500 mt-2 mb-8">Record purchases and sales with confidence.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-2 flex gap-2 mb-6">
+        <a href="/trade" id="sellTab" class="flex-1 py-3 rounded-xl text-center text-slate-500 font-semibold">Sell stock</a>
+        <a href="/buy" id="buyTab" class="flex-1 py-3 rounded-xl text-center bg-emerald-700 text-white font-semibold hover:bg-slate-50">Buy stock</a>
+      </div>
+
+      <div id="buy" class="lg:grid-cols-3 gap-6">
+        <section class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+          <h3 class="text-xl font-bold mb-6">Transaction details</h3>
+          <form action="/buy/<%= products.id %>?_method=PATCH" method="post" id="tradeForm" class="space-y-5">
+            <div>
+              <label class="block text-sm font-semibold mb-2">Product</label>
+              <select name="buyName" id="product" required class="w-full border border-slate-200 rounded-xl p-3.5 outline-none focus:border-emerald-600">
+                <% products.forEach(p => { %>
+                  <option value="<%= p.name %>"><%= p.name %></option>
+                <% }) %>
+              </select>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-semibold mb-2">Quantity</label>
+                <input name="buyAmount" id="qty" type="number" min="1" step="1" value="1" required class="w-full border border-slate-200 rounded-xl p-3.5 outline-none focus:border-emerald-600">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-2">Unit price (₦)</label>
+                <input name="buyPrice" id="price" type="number" min="1" step="0.01" required class="w-full border border-slate-200 rounded-xl p-3.5 outline-none focus:border-emerald-600">
+              </div>
+            </div>
+            <div>
+              <label id="partyLabel" class="block text-sm font-semibold mb-2">Customer name (optional)</label>
+              <input id="party" class="w-full border border-slate-200 rounded-xl p-3.5 outline-none focus:border-emerald-600" placeholder="Enter name or reference">
+            </div>
+            <button type="submit" id="submitButton" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl py-4 font-semibold">Confirm buying</button>
+            <p id="message" class="text-sm" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  

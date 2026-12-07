@@ -1,0 +1,119 @@
+<%- include('../partials/nav') %>
+  <div class="min-h-screen md:flex pt-20 bg-slate-50 text-slate-800">
+    <main class="flex-1 p-5 md:p-10">
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <p class="text-sm text-slate-500">INVENTORY MANAGEMENT</p>
+          <h2 class="text-3xl font-bold tracking-tight mt-1">Overview</h2>
+          <p class="text-slate-500 mt-2">Here's what's happening with your stock.</p>
+        </div>
+        <a href="/addPage" class="inline-flex items-center justify-center gap-2 bg-[#176B45] text-white px-5 py-3 rounded-xl font-semibold hover:bg-[#125638] transition">
+          <i data-lucide="plus" class="w-5 h-5"></i> Add product
+        </a>
+      </header>
+
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm">
+          <div class="flex justify-between items-center">
+            <p class="text-sm text-slate-500">Total products</p>
+            <i data-lucide="package" class="text-emerald-700"></i>
+          </div>
+          <h3 id="productCount" class="text-3xl font-bold mt-4">4</h3>
+          <p class="text-xs text-slate-400 mt-2">Unique product types</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm">
+          <div class="flex justify-between items-center">
+            <p class="text-sm text-slate-500">Stock units</p>
+            <i data-lucide="boxes" class="text-blue-600"></i>
+          </div>
+          <h3 id="unitCount" class="text-3xl font-bold mt-4">50</h3>
+          <p class="text-xs text-slate-400 mt-2">Units currently recorded</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm">
+          <div class="flex justify-between items-center">
+            <p class="text-sm text-slate-500">Low stock</p>
+            <i data-lucide="alert-triangle" class="text-amber-500"></i>
+          </div>
+          <h3 id="lowCount" class="text-3xl font-bold mt-4">1</h3>
+          <p class="text-xs text-slate-400 mt-2">Products needing attention</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm">
+          <div class="flex justify-between items-center">
+            <p class="text-sm text-slate-500">Inventory value</p>
+            <i data-lucide="wallet" class="text-violet-600"></i>
+          </div>
+          <h3 id="stockValue" class="text-2xl font-bold mt-4">₦1,920,000</h3>
+          <p class="text-xs text-slate-400 mt-2">Based on selling prices</p>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200/70 shadow-sm overflow-hidden">
+        <div class="p-5 md:p-6 flex flex-col lg:flex-row justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold">Product inventory</h3>
+            <p class="text-sm text-slate-500 mt-1">Manage and monitor your available stock.</p>
+          </div>
+          <div class="relative">
+            <i data-lucide="search" class="absolute left-3 top-3.5 w-4 h-4 text-slate-400"></i>
+            <input id="search" type="search" placeholder="Search products..."
+              class="border border-slate-200 rounded-xl py-3 pl-10 pr-4 w-full lg:w-72 outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600">
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="px-6 py-4">Product</th>
+                <th class="px-6 py-4">SKU</th>
+                <th class="px-6 py-4">Quantity</th>
+                <th class="px-6 py-4">Unit price</th>
+                <th class="px-6 py-4">Status</th>
+                <th class="px-6 py-4">Action</th>
+              </tr>
+            </thead>
+            <tbody id="productTable" class="divide-y divide-slate-100">
+              <% products.forEach(product => { %>
+                <tr class="hover:bg-slate-50/70 transition">
+                  <td class="px-6 py-5 whitespace-nowrap">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700">
+                        <i data-lucide="package" class="w-5 h-5"></i>
+                      </div>
+                      <span class="font-semibold text-slate-800"><%= product.name %></span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-5 text-sm text-slate-500"><%= product.sku %></td>
+                  <td class="px-6 py-5 font-semibold"><%= product.stock %></td>
+                  <td class="px-6 py-5 font-semibold whitespace-nowrap"><%= product.price %></td>
+                  <td class="px-6 py-5">
+                    <span class="text-xs font-semibold px-3 py-1.5 rounded-full ${status[1]}">
+                      <% if (product.stock > 10) { %>
+                        False  
+                      <% } else { %>
+                        Low Stock   
+                      <% } %>
+                      
+                    </span>
+                  </td>
+                  <td class="px-6 py-5">
+                    <form action="/deleteProduct/<%= product.id %>?_method=DELETE" method="post">
+                      <button type="submit" data-delete="${p.id}" class="text-red-500 hover:bg-red-50 p-2 rounded-lg" title="Delete product">
+                        <i data-lucide="trash-2" class="w-4 h-4 pointer-events-none">DELETE</i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <p id="emptyState" class="hidden text-center text-slate-500 py-10">No matching products found.</p>
+      </section>
+
+      <p class="text-center text-xs text-slate-400 mt-8">Stockly · Inventory overview</p>
+    </main>
+  </div>

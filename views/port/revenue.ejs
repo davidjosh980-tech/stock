@@ -1,0 +1,114 @@
+<%- include('../partials/nav') %>
+  <div class="min-h-screen md:flex pt-32">
+    <main class="flex-1 p-5 md:p-10">
+      <p class="text-sm text-slate-500">BUSINESS ANALYTICS</p>
+      <h2 class="text-3xl font-bold mt-1">Sales & reports</h2>
+      <p class="text-slate-500 mt-2 mb-8">Understand your sales, stock purchases and cash movement.</p>
+
+      <section class="bg-[#12372A] rounded-2xl p-7 md:p-9 text-white mb-6">
+        <p class="text-sm text-emerald-100">TOTAL SALES REVENUE</p>
+        <h3 id="revenue" class="text-4xl font-bold mt-3">₦<%= revenue %></h3>
+        <p class="text-sm text-emerald-100 mt-3">From recorded sales transactions</p>
+      </section>
+
+      <section class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200">
+          <p class="text-sm text-slate-500">Sales transactions</p>
+          <h3 id="salesCount" class="text-2xl font-bold mt-3">₦<%= profit %></h3>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200">
+          <p class="text-sm text-slate-500">Stock purchases</p>
+          <h3 id="purchases" class="text-2xl font-bold mt-3">₦<%= loss %></h3>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200">
+          <p class="text-sm text-slate-500">Net cash movement</p>
+          <h3 id="cashMovement" class="text-2xl font-bold mt-3">₦<%= revenue %></h3>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200">
+          <p class="text-sm text-slate-500">Units sold</p>
+          <h3 id="unitsSold" class="text-2xl font-bold mt-3">023</h3>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <div class="p-6 border-b border-slate-100">
+          <h3 class="text-lg font-bold">Transaction history</h3>
+          <p class="text-sm text-slate-500 mt-1">Your latest recorded buys and sales.</p>
+        </div>
+        <div class="flex gap-2 px-6 py-4">
+          <button id="saleBtn" data-filter="Sale" class="filter px-4 py-2 rounded-full bg-emerald-700 text-white text-sm border border-slate-200">Sales</button>
+          <button id="buyBtn" data-filter="Purchase" class="filter px-4 py-2 rounded-full text-sm border border-slate-200">Purchases</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="px-6 py-4">Product</th>
+                <th class="px-6 py-4">Type</th>
+                <th class="px-6 py-4">Quantity</th>
+                <th class="px-6 py-4">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="sellTransactions" class="divide-y divide-slate-100">
+              <% sales.forEach(s => { %>
+                <tr>
+                  <td class="px-6 py-5 font-semibold whitespace-nowrap"><%= s.name %></td>
+                  <td class="px-6 py-5">
+                    <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">
+                      Sale
+                    </span>
+                  </td>
+                  <td class="px-6 py-5"><%= s.amount %></td>
+                  <td class="px-6 py-5 font-semibold whitespace-nowrap"><%= s.price %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+            <tbody id="buyTransactions" class="divide-y hidden divide-slate-100">
+              <% buys.forEach(b => { %>
+                <tr>
+                  <td class="px-6 py-5 font-semibold whitespace-nowrap"><%= b.name %></td>
+                  <td class="px-6 py-5">
+                    <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700">
+                      Buy
+                    </span>
+                  </td>
+                  <td class="px-6 py-5"><%= b.amount %></td>
+                  <td class="px-6 py-5 font-semibold whitespace-nowrap"><%= b.price %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <p id="empty" class="hidden text-center text-slate-500 py-10">No transactions to display yet.</p>
+      </section>
+
+      <p class="text-xs text-slate-400 mt-6">Net cash movement is sales minus purchases. It is not the same as accounting profit.</p>
+    </main>
+  </div>
+
+  <script>
+    const saleBtn = document.getElementById('saleBtn');
+    const buyBtn = document.getElementById('buyBtn');
+    const buyTransactions = document.getElementById('buyTransactions');
+    const sellTransactions = document.getElementById('sellTransactions');
+
+    buyBtn.addEventListener('click', () => {
+      sellTransactions.classList.add('hidden');
+      buyTransactions.classList.remove('hidden');
+      buyBtn.classList.add('bg-emerald-700');
+      buyBtn.classList.add('text-white');
+      saleBtn.classList.remove('bg-emerald-700');
+      saleBtn.classList.remove('text-white');
+      saleBtn.classList.add('text-green-600');
+    });
+
+    saleBtn.addEventListener('click', () => {
+      buyTransactions.classList.add('hidden');
+      sellTransactions.classList.remove('hidden');
+      buyBtn.classList.remove('bg-emerald-700');
+      buyBtn.classList.remove('text-white');
+      buyBtn.classList.add('text-slate-500');
+      saleBtn.classList.add('bg-emerald-700');
+      saleBtn.classList.add('text-white');
+    });
+  </script>

@@ -1,0 +1,29 @@
+<nav class="fixed py-4 px-6 z-50 bg-black w-full">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight">stockly<span class="text-emerald-400">.</span></h1>
+        </div>
+        <button id="menuBtn" class="border-4 border-white rounded-lg px-3 py-2 text-white">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+    <div id="mobileMenu" class="sm:absolute sm:right-0 lg:flex-col lg:items-start lg:absolute lg:top-16 lg:right-0 md:w-64 px-4 h-screen bg-black">
+        <ul class="flex flex-col gap-10 justify-center items-start py-8 z-50">
+            <li>
+                <a href="/" class="text-gray-400 hover:text-blue-500 text-3xl font-bold"><i class="fa-solid fa-house"></i> Home</a>
+            </li>
+            <li>
+                <a href="/addPage" class="text-gray-400 hover:text-blue-500 text-3xl font-bold"><i class="fa-solid fa-comments"></i>Add Product</a>
+            </li>
+            <li>
+                <a href="/trade" class="text-gray-400 hover:text-blue-500 text-3xl font-bold"><i class="fa-solid fa-pen"></i>Buy & Sell</a>
+            </li>
+            <li>
+                <a href="/revenue" class="text-gray-400 hover:text-blue-500 text-3xl font-bold"><i class="fa-solid fa-user-plus"></i>Revenue</a>
+            </li>
+            <li>
+                <a href="/logout" class="text-gray-400 hover:text-blue-500 text-3xl font-bold"><i class="fa-solid fa-user-plus"></i>Logout</a>
+            </li>
+        </ul>
+    </div>
+</nav>

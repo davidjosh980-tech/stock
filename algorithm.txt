@@ -1,0 +1,25 @@
+// REGISTERATION //
+
+Accept email and password
+Server validation for email and password
+Check if email already exists
+Hash password
+Add email and password to database
+
+
+// LOGIN //
+
+Server validation for both fields
+Check if email and password exist in database
+Check if email and password match
+Login user
+
+
+// PROBLEMS //
+
+Display and see what products we have
+Be able to delete any of the existing products
+Be able to add new products to these existing products
+We should be able to buyor sell and hence add to and remove from the stcok
+Be able to calculate the existing revenue from the stock data 
+Be able to logout from the webpage.
