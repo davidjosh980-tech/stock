@@ -12,23 +12,17 @@ export const register = async (req, res) => {
         const result = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        if (!email || !password) {
-            return res.send('please fill all fields');
-        } else if (result.rows.length > 0) {
-            return res.send('user already exists')
-        } else {
-            const user = await pool.query(`INSERT INTO users (email, password) VALUES ($1, $2)`, [email, hashedPassword]);
-            req.session.user = {
-                id: user.id,
-                email: user.email
-            };
-        }
+        const user = await pool.query(`INSERT INTO users (email, password) VALUES ($1, $2)`, [email, hashedPassword]);
+        req.session.user = {
+            id: user.id,
+            email: user.email
+        };
+        res.status(201).json({ message: "User created successfully" });
         return res.redirect('/');
     } catch (error) {
-        console.error("LOGIN ERROR:", error);
-
+        console.error("REGISTER ERROR:", error);
         res.status(500).json({
-        message: "Internal server error"
+            message: "Internal server error"
         });
     }
 }
@@ -43,25 +37,19 @@ export const login = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        if (!email || !password) {
-            return res.status(400).send('Please fill all fields');
-        }
-
         const result = await pool.query(
             'SELECT * FROM users WHERE email = $1',
             [email]
         );
 
         const detail = result.rows[0];
-
-        if (!detail) {
-            return res.status(401).send('Invalid email or password');
-        }
+        console.log("DETAIL:", detail);
 
         const correctPassword = await bcrypt.compare(
             password,
             detail.password
         );
+        console.log("CORRECT PASSWORD:", correctPassword);
 
         if (!correctPassword) {
             return res.status(401).send('Invalid email or password');
