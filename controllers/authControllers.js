@@ -25,8 +25,11 @@ export const register = async (req, res) => {
         }
         return res.redirect('/');
     } catch (error) {
-        console.log(error);
-        return res.send(error);
+        console.error("LOGIN ERROR:", error);
+
+        res.status(500).json({
+        message: "Internal server error"
+        });
     }
 }
 
@@ -71,8 +74,7 @@ export const login = async (req, res) => {
 
         return res.redirect('/');
     } catch (error) {
-        console.error('Login error:', error);
-
+        console.error("LOGIN ERROR:", error);
         if (res.headersSent) {
             return;
         }
